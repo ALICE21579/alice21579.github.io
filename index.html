@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[YOUR NAME] · ERPNext Developer, Philippines</title>
+  <meta name="description" content="ERPNext developer helping small and medium businesses in the Philippines automate billing, service dispatch, inventory and HR.">
+  <meta property="og:title" content="[YOUR NAME] · ERPNext Developer">
+  <meta property="og:description" content="ERPNext that fits how your business actually runs.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #0F766E;
+      --teal-dark: #115E59;
+      --deep: #0E3B37;
+      --ink: #12201E;
+      --muted: #3D4F4B;
+      --line: #DCE5E2;
+      --bg: #F6F8F7;
+      --tint: #EAF5F2;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+    h1, h2, h3 { font-family: 'Space Grotesk', system-ui, sans-serif; margin: 0; }
+    a { color: var(--teal); }
+    a:hover { color: var(--teal-dark); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .eyebrow { margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+    .section { padding: 88px 0 24px; scroll-margin-top: 80px; }
+    .section h2 { font-size: clamp(30px, 4vw, 40px); line-height: 1.15; max-width: 720px; }
+    .row { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 44px; }
+
+    .btn { display: inline-block; text-decoration: none; font-weight: 600; border-radius: 8px; padding: 14px 22px; text-align: center; }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: var(--teal-dark); color: #fff; }
+    .btn-ghost { background: #fff; color: var(--ink); border: 1px solid #B9C8C4; }
+    .btn-ghost:hover { color: var(--ink); border-color: var(--teal); }
+
+    /* Header */
+    header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 17px; }
+    .logo { width: 36px; height: 36px; border-radius: 8px; background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 15px; }
+    nav a.link { color: var(--ink); text-decoration: none; padding: 10px 0; }
+    nav a.link:hover { color: var(--teal); }
+    nav .btn { padding: 11px 16px; }
+
+    /* Hero */
+    .hero { background: #fff; }
+    .hero .wrap { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 80px; padding-bottom: 88px; }
+    .hero-copy { flex: 1 1 520px; min-width: 0; }
+    .hero h1 { font-size: clamp(38px, 5.5vw, 56px); line-height: 1.05; }
+    .hero p.lead { margin: 24px 0 0; font-size: 19px; line-height: 1.6; color: var(--muted); max-width: 560px; }
+    .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .panel { flex: 1 1 380px; min-width: 0; background: var(--deep); color: #E6F2EF; border-radius: 16px; padding: 32px; }
+    .panel .label { margin: 0 0 20px; font-size: 14px; font-weight: 600; color: #8FD9CC; letter-spacing: .06em; text-transform: uppercase; }
+    .panel ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; font-size: 16px; }
+    .panel li { display: flex; gap: 12px; }
+    .panel li span { color: #5EEAD4; font-weight: 700; }
+    .panel .stack { margin: 20px 0 0; font-size: 14px; color: #A7C4BE; border-top: 1px solid #1F5A54; padding-top: 16px; }
+
+    /* Cards */
+    .card { flex: 1 1 340px; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+    .card .tag { margin: 0; font-size: 13px; font-weight: 600; color: var(--teal); }
+    .card h3 { font-size: 22px; line-height: 1.25; }
+    .card p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+    .card .result { margin-top: auto; font-weight: 600; color: var(--ink); background: var(--tint); padding: 12px 14px; border-radius: 8px; }
+
+    /* Pricing */
+    .plan { flex: 1 1 300px; min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+    .plan h3 { font-size: 22px; }
+    .plan .price { margin: 0; font-size: 32px; font-weight: 700; font-family: 'Space Grotesk', sans-serif; }
+    .plan p, .plan ul { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+    .plan ul { padding-left: 20px; line-height: 1.8; }
+    .plan.featured { background: var(--deep); border-color: var(--deep); color: #fff; }
+    .plan.featured p, .plan.featured ul { color: #C5DCD7; }
+
+    /* Steps */
+    .step { flex: 1 1 220px; min-width: 0; border-top: 3px solid var(--teal); padding-top: 20px; }
+    .step .num { margin: 0; font-size: 14px; font-weight: 700; color: var(--teal); }
+    .step h3 { margin: 8px 0; font-size: 20px; }
+    .step p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+
+    /* Testimonials */
+    figure.quote { flex: 1 1 420px; min-width: 0; margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 32px; }
+    figure.quote blockquote { margin: 0; font-size: 20px; line-height: 1.5; font-family: 'Space Grotesk', sans-serif; }
+    figure.quote figcaption { margin-top: 16px; font-size: 15px; color: var(--muted); }
+
+    /* Contact */
+    .contact { background: var(--teal); color: #fff; border-radius: 20px; padding: 56px 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between; }
+    .contact h2 { color: #fff; }
+    .contact p { margin: 16px 0 0; font-size: 18px; line-height: 1.6; color: #D5F0EA; }
+    .contact .actions { flex: 0 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+    .contact .btn-light { background: #fff; color: var(--deep); }
+    .contact .btn-light:hover { background: var(--tint); color: var(--deep); }
+    .contact .btn-outline { color: #fff; border: 1px solid #8FD9CC; }
+    .contact .btn-outline:hover { background: var(--teal-dark); color: #fff; }
+    .contact .details { margin: 4px 0 0; font-size: 15px; text-align: center; }
+    .contact .details a { color: #fff; }
+
+    footer { border-top: 1px solid var(--line); background: #fff; margin-top: 88px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; padding-bottom: 28px; font-size: 14px; color: var(--muted); }
+    footer .links { display: flex; gap: 20px; }
+
+    @media (max-width: 640px) {
+      nav ul { gap: 14px; }
+      .hero .wrap { padding-top: 48px; padding-bottom: 56px; gap: 36px; }
+      .contact { padding: 40px 24px; }
+      .section { padding-top: 64px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="logo">YN</span>[YOUR NAME]</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a class="link" href="#work">Work</a></li>
+        <li><a class="link" href="#services">Services</a></li>
+        <li><a class="link" href="#process">Process</a></li>
+        <li><a class="btn btn-primary" href="#contact">Book a free demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">ERPNext developer · Philippines</p>
+        <h1>ERPNext that fits how your business actually runs.</h1>
+        <p class="lead">I help small and medium businesses replace spreadsheets and manual follow-ups with one system for sales, billing, inventory, service and HR. I've built it in production, not just in demos.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="#contact">Book a free 30-min demo</a>
+          <a class="btn btn-ghost" href="#work">See my work</a>
+        </div>
+      </div>
+      <aside class="panel" aria-label="What clients get">
+        <p class="label">What clients get</p>
+        <ol>
+          <li><span>01</span>Monthly billing and statements that send themselves</li>
+          <li><span>02</span>Technician routes planned in minutes, not hours</li>
+          <li><span>03</span>Customers who can check orders, pay and sign online</li>
+          <li><span>04</span>Dashboards each department actually opens</li>
+        </ol>
+        <p class="stack">Frappe / ERPNext v16 · Frappe HR · Python · JavaScript · self-hosted or cloud</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="work" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Selected work</p>
+      <h2>Real problems I've solved for growing businesses</h2>
+      <div class="row">
+
+        <article class="card">
+          <p class="tag">Billing · Subscriptions</p>
+          <h3>Automatic monthly statements for 24-month contracts</h3>
+          <p><b>Problem:</b> staff built every statement of account by hand each month. <b>Built:</b> invoices generated from each contract's payment schedule, submitted and emailed with the SOA automatically, with credit-limit checks before orders go through.</p>
+          <p class="result">Result: [ADD RESULT, e.g. hours saved per month]</p>
+        </article>
+
+        <article class="card">
+          <p class="tag">Field service · Maps</p>
+          <h3>Dispatch route planner for service technicians</h3>
+          <p><b>Problem:</b> service visits were assigned by memory and spreadsheets. <b>Built:</b> visits ready for dispatch grouped by Google Maps location into one route card per technician, assigned in one click, with preventive visits scheduled automatically.</p>
+          <p class="result">Result: [ADD RESULT, e.g. visits per tech per day]</p>
+        </article>
+
+        <article class="card">
+          <p class="tag">Payments · OCR</p>
+          <h3>Proof-of-payment upload that reads the receipt</h3>
+          <p><b>Problem:</b> payment details were retyped from screenshots and deposit slips. <b>Built:</b> a web form where customers upload a receipt and Google Cloud Vision fills in the amount, reference and date for checking.</p>
+          <p class="result">Result: [ADD RESULT, e.g. fewer encoding errors]</p>
+        </article>
+
+        <article class="card">
+          <p class="tag">Customer portal</p>
+          <h3>Self-service portal and online quotation signing</h3>
+          <p><b>Problem:</b> customers called and emailed to ask for balances and to sign quotes. <b>Built:</b> a login where each customer sees only their own orders, invoices and payments, plus a no-login page to sign quotations online.</p>
+          <p class="result">Result: [ADD RESULT, e.g. faster quote approval]</p>
+        </article>
+
+        <article class="card">
+          <p class="tag">Dashboards · Production</p>
+          <h3>Live sales map, production KPIs and department dashboards</h3>
+          <p><b>Problem:</b> managers waited for weekly reports. <b>Built:</b> a live map of sales orders across the Philippines, per-employee production KPIs, sales-vs-target boards and icon dashboards for each department.</p>
+          <p class="result">Result: [ADD RESULT]</p>
+        </article>
+
+        <article class="card">
+          <p class="tag">Migration · Integrations</p>
+          <h3>Upgrade from ERPNext v14 to v16 without stopping work</h3>
+          <p><b>Problem:</b> the old system had to keep running during the move. <b>Built:</b> a staged sync of leads, orders, payments and items with a manual sync console, plus biometric attendance, Google Sheets two-way sync and call-log import.</p>
+          <p class="result">Result: [ADD RESULT]</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h2>Start small, or go all in</h2>
+      <div class="row">
+        <div class="plan">
+          <h3>Process audit</h3>
+          <p class="price">[YOUR PRICE]</p>
+          <p>A walk-through of how you sell, bill and deliver today, with a written plan of what ERPNext should handle first.</p>
+          <ul><li>On-site or online session</li><li>Process map and priorities</li><li>Fixed quote for next steps</li></ul>
+        </div>
+        <div class="plan featured">
+          <h3>Fixed-scope add-ons</h3>
+          <p class="price">From [YOUR PRICE]</p>
+          <p>Already on ERPNext? Add one proven feature with a set price and timeline.</p>
+          <ul><li>Automated SOA billing</li><li>Customer portal and e-signing</li><li>Dispatch route planner</li><li>Dashboards and KPI boards</li></ul>
+        </div>
+        <div class="plan">
+          <h3>Full implementation</h3>
+          <p class="price">[YOUR PRICE]</p>
+          <p>ERPNext set up end to end for your business, with your data moved in and your team trained.</p>
+          <ul><li>Setup, customization and data migration</li><li>Staff training and video guides</li><li>Monthly support retainer: [YOUR PRICE]/mo</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="section">
+    <div class="wrap">
+      <p class="eyebrow">How we work</p>
+      <h2>Four steps, no surprises</h2>
+      <div class="row">
+        <div class="step"><p class="num">01</p><h3>Discover</h3><p>We map your current process and agree what to fix first.</p></div>
+        <div class="step"><p class="num">02</p><h3>Build</h3><p>Standard ERPNext first; custom apps only where they pay off.</p></div>
+        <div class="step"><p class="num">03</p><h3>Train</h3><p>Hands-on training and short videos your team can rewatch.</p></div>
+        <div class="step"><p class="num">04</p><h3>Support</h3><p>Version-controlled code, backups and a monthly retainer.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Testimonials">
+    <div class="wrap">
+      <div class="row" style="margin-top:0">
+        <figure class="quote">
+          <blockquote>“[CLIENT TESTIMONIAL — one or two sentences about the result]”</blockquote>
+          <figcaption>[Name], [Role], [Company]</figcaption>
+        </figure>
+        <figure class="quote">
+          <blockquote>“[CLIENT TESTIMONIAL — one or two sentences about the result]”</blockquote>
+          <figcaption>[Name], [Role], [Company]</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="wrap">
+      <div class="contact">
+        <div style="flex:1 1 460px;min-width:0">
+          <h2>See it working on a live demo</h2>
+          <p>30 minutes, free. Bring your biggest spreadsheet headache and I'll show you how ERPNext would handle it.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-light" href="[YOUR BOOKING LINK]">Book a demo</a>
+          <a class="btn btn-outline" href="[YOUR MESSENGER LINK]">Message on Messenger / Viber</a>
+          <p class="details"><a href="mailto:[YOUR EMAIL]">[YOUR EMAIL]</a> · <a href="tel:[YOUR PHONE]">[YOUR PHONE]</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> [YOUR NAME] · Independent ERPNext developer</span>
+    <div class="links">
+      <a href="[LINKEDIN]">LinkedIn</a>
+      <a href="[GITHUB]">GitHub</a>
+      <a href="[YOUTUBE]">YouTube</a>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
