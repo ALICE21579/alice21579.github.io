@@ -116,6 +116,9 @@
     .plan ul { padding-left: 20px; line-height: 1.8; }
     .plan.featured { background: var(--deep); border-color: var(--deep); color: #fff; }
     .plan.featured p, .plan.featured ul { color: #C5DCD7; }
+    .plan .quote-link { margin-top: auto; font-weight: 600; text-decoration: none; color: var(--link); }
+    .plan .quote-link:hover { text-decoration: underline; }
+    .plan.featured .quote-link { color: #5EEAD4; }
 
     /* Steps */
     .step { flex: 1 1 220px; min-width: 0; border-top: 3px solid var(--teal); padding-top: 20px; }
@@ -208,48 +211,43 @@
       <div class="row">
 
         <article class="card">
-          <p class="tag">Billing · Subscriptions</p>
-          <h3>Automatic monthly statements for 24-month contracts</h3>
-          <p><b>Problem:</b> staff built every statement of account by hand each month. <b>Built:</b> invoices generated from each contract's payment schedule, submitted and emailed with the SOA automatically, with credit-limit checks before orders go through.</p>
-          <p class="result">Result: [ADD RESULT, e.g. hours saved per month]</p>
-        </article>
-
-        <article class="card">
-          <p class="tag">Field service · Maps</p>
-          <h3>Dispatch route planner for service technicians</h3>
-          <p><b>Problem:</b> service visits were assigned by memory and spreadsheets. <b>Built:</b> visits ready for dispatch grouped by Google Maps location into one route card per technician, assigned in one click, with preventive visits scheduled automatically.</p>
-          <p class="result">Result: [ADD RESULT, e.g. visits per tech per day]</p>
-        </article>
-
-        <article class="card">
-          <p class="tag">Payments · OCR</p>
-          <h3>Proof-of-payment upload that reads the receipt</h3>
-          <p><b>Problem:</b> payment details were retyped from screenshots and deposit slips. <b>Built:</b> a web form where customers upload a receipt and Google Cloud Vision fills in the amount, reference and date for checking.</p>
-          <p class="result">Result: [ADD RESULT, e.g. fewer encoding errors]</p>
-        </article>
-
-        <article class="card">
           <p class="tag">Customer portal</p>
-          <h3>Self-service portal and online quotation signing</h3>
+          <h3>Self-service portal and online document signing</h3>
           <p><b>Problem:</b> customers called and emailed to ask for balances and to sign quotes. <b>Built:</b> a login where each customer sees only their own orders, invoices and payments, plus a no-login page to sign quotations online.</p>
-          <p class="result">Result: [ADD RESULT, e.g. faster quote approval]</p>
+          <p class="result">Result: $5,700 a year saved compared with a third-party app integration.</p>
         </article>
-
         <article class="card">
           <p class="tag">Dashboards · Production</p>
           <h3>Live sales map, production KPIs and department dashboards</h3>
           <p><b>Problem:</b> managers waited for weekly reports. <b>Built:</b> a live map of sales orders across the Philippines, per-employee production KPIs, sales-vs-target boards and icon dashboards for each department.</p>
-          <p class="result">Result: [ADD RESULT]</p>
+          <p class="result">Result: data that's easier to read, with trend charts that support faster decisions.</p>
         </article>
-
         <article class="card">
           <p class="tag">Migration · Integrations</p>
-          <h3>Upgrade from ERPNext v14 to v16 without stopping work</h3>
-          <p><b>Problem:</b> the old system had to keep running during the move. <b>Built:</b> a staged sync of leads, orders, payments and items with a manual sync console, plus biometric attendance, Google Sheets two-way sync and call-log import.</p>
-          <p class="result">Result: [ADD RESULT]</p>
+          <h3>Upgrade from ERPNext v7 to v16 without stopping work</h3>
+          <p><b>Problem:</b> the old system had to keep running during the move. <b>Built:</b> a staged sync of leads, orders, payments and items with a manual sync console, plus biometric attendance, Google Sheets two-way sync, Excel records migration, third-party system migration and call-log import.</p>
+          <p class="result">Result: data from multiple tools combined in one central system.</p>
+        </article>
+        <article class="card">
+          <p class="tag">Billing · Subscriptions</p>
+          <h3>Automatic monthly statements for 24-month contracts, emailed automatically</h3>
+          <p><b>Problem:</b> staff built every statement of account by hand each month. <b>Built:</b> invoices generated from each contract's payment schedule, submitted and emailed with the SOA automatically, with credit-limit checks before orders go through.</p>
+          <p class="result">Result: the whole 24-month billing routine takes one button click.</p>
+        </article>
+        <article class="card">
+          <p class="tag">Field service · Maps</p>
+          <h3>Dispatch route planner for service technicians</h3>
+          <p><b>Problem:</b> service visits were assigned by memory and spreadsheets. <b>Built:</b> visits ready for dispatch grouped by Google Maps location into one route card per technician, assigned in one click, with preventive visits scheduled automatically.</p>
+          <p class="result">Result: route plans are easy to adjust with drag and drop in the Google Maps directions view.</p>
+        </article>
+        <article class="card">
+          <p class="tag">Payments · OCR</p>
+          <h3>Proof-of-payment upload that reads the receipt</h3>
+          <p><b>Problem:</b> payment details were retyped from screenshots and deposit slips. <b>Built:</b> a web form where customers upload a receipt and Google Cloud Vision fills in the amount, reference and date for checking.</p>
+          <p class="result">Result: payments are stored and one click away from validation, and clients get a confirmation when they submit and again once the payment is posted.</p>
         </article>
 
-      </div>
+</div>
     </div>
   </section>
 
@@ -257,24 +255,25 @@
     <div class="wrap">
       <p class="eyebrow">Services</p>
       <h2>Start small, or go all in</h2>
+      <p style="margin:12px 0 0;color:var(--muted);font-size:17px;max-width:640px">Every business is different, so each project is quoted after a short call about what you need.</p>
       <div class="row">
         <div class="plan">
           <h3>Process audit</h3>
-          <p class="price">[YOUR PRICE]</p>
           <p>A walk-through of how you sell, bill and deliver today, with a written plan of what ERPNext should handle first.</p>
           <ul><li>On-site or online session</li><li>Process map and priorities</li><li>Fixed quote for next steps</li></ul>
+          <a class="quote-link" href="#contact">Request a quote →</a>
         </div>
         <div class="plan featured">
           <h3>Fixed-scope add-ons</h3>
-          <p class="price">From [YOUR PRICE]</p>
-          <p>Already on ERPNext? Add one proven feature with a set price and timeline.</p>
+          <p>Already on ERPNext? Add one proven feature with a clear scope and timeline.</p>
           <ul><li>Automated SOA billing</li><li>Customer portal and e-signing</li><li>Dispatch route planner</li><li>Dashboards and KPI boards</li></ul>
+          <a class="quote-link" href="#contact">Request a quote →</a>
         </div>
         <div class="plan">
           <h3>Full implementation</h3>
-          <p class="price">[YOUR PRICE]</p>
           <p>ERPNext set up end to end for your business, with your data moved in and your team trained.</p>
-          <ul><li>Setup, customization and data migration</li><li>Staff training and video guides</li><li>Monthly support retainer: [YOUR PRICE]/mo</li></ul>
+          <ul><li>Setup, customization and data migration</li><li>Staff training and video guides</li><li>Monthly support retainer</li></ul>
+          <a class="quote-link" href="#contact">Request a quote →</a>
         </div>
       </div>
     </div>
