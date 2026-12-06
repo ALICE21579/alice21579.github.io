@@ -35,6 +35,7 @@
       --tint: #EAF5F2;
       --link: #0F766E;
       --ghost-border: #B9C8C4;
+      --error: #B91C1C;
       color-scheme: light;
     }
     [data-theme="dark"] {
@@ -50,6 +51,7 @@
       --tint: #133A35;
       --link: #5EEAD4;
       --ghost-border: #35554F;
+      --error: #FCA5A5;
       color-scheme: dark;
     }
     * { box-sizing: border-box; }
@@ -64,11 +66,14 @@
     .section h2 { font-size: clamp(30px, 4vw, 40px); line-height: 1.15; max-width: 720px; }
     .row { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 44px; }
 
-    .btn { display: inline-block; text-decoration: none; font-weight: 600; border-radius: 8px; padding: 14px 22px; text-align: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-weight: 600; border-radius: 8px; padding: 14px 22px; text-align: center; }
+    .btn svg { width: 18px; height: 18px; flex: none; }
     .btn-primary { background: var(--teal); color: #fff; }
     .btn-primary:hover { background: var(--teal-dark); color: #fff; }
     .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--ghost-border); }
     .btn-ghost:hover { color: var(--ink); border-color: var(--link); }
+    button.btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+    button.btn:disabled { opacity: .7; cursor: wait; }
 
     /* Header */
     header { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
@@ -135,13 +140,34 @@
     .contact { background: var(--teal); color: #fff; border-radius: 20px; padding: 56px 40px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between; }
     .contact h2 { color: #fff; }
     .contact p { margin: 16px 0 0; font-size: 18px; line-height: 1.6; color: #D5F0EA; }
-    .contact .actions { flex: 0 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+    .contact .actions { flex: 0 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+    .contact .msg-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .contact .msg-row .btn { flex: 1 1 140px; }
     .contact .btn-light { background: #fff; color: #0E3B37; }
     .contact .btn-light:hover { background: #EAF5F2; color: #0E3B37; }
     .contact .btn-outline { color: #fff; border: 1px solid #8FD9CC; }
     .contact .btn-outline:hover { background: #115E59; color: #fff; }
     .contact .details { margin: 4px 0 0; font-size: 15px; text-align: center; }
     .contact .details a { color: #fff; }
+
+    /* Booking form */
+    .book { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 44px 40px; display: flex; flex-wrap: wrap; gap: 40px; }
+    .book-intro { flex: 1 1 300px; min-width: 0; }
+    .book-intro p { margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: var(--muted); }
+    .book-intro ul { margin: 20px 0 0; padding-left: 20px; color: var(--muted); font-size: 15px; line-height: 1.9; }
+    .book-form { flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; }
+    .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 14px; font-weight: 600; }
+    .field .hint { font-size: 13px; color: var(--muted); }
+    .field input, .field textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--ghost-border); border-radius: 8px; padding: 12px 14px; }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .field input:focus, .field textarea:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+    .form-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .form-status { margin: 0; font-size: 15px; font-weight: 500; }
+    .form-status.ok { color: var(--link); }
+    .form-status.err { color: var(--error); }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
     footer { border-top: 1px solid var(--line); background: var(--surface); margin-top: 88px; }
     footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-top: 28px; padding-bottom: 28px; font-size: 14px; color: var(--muted); }
@@ -154,6 +180,8 @@
       nav ul { gap: 14px; }
       .hero .wrap { padding-top: 48px; padding-bottom: 56px; gap: 36px; }
       .contact { padding: 40px 24px; }
+      .book { padding: 32px 20px; }
+      .book-form { grid-template-columns: 1fr; }
       .section { padding-top: 64px; }
     }
   </style>
@@ -168,7 +196,7 @@
         <li><a class="link" href="#work">Work</a></li>
         <li><a class="link" href="#services">Services</a></li>
         <li><a class="link" href="#process">Process</a></li>
-        <li><a class="btn btn-primary" href="#contact">Book a free demo</a></li>
+        <li><a class="btn btn-primary" href="#book">Book a free demo</a></li>
         <li><button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode">
           <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -187,7 +215,7 @@
         <h1>ERPNext that fits how your business actually runs.</h1>
         <p class="lead">I help small and medium businesses replace spreadsheets and manual follow-ups with one system for sales, billing, inventory, service and HR. I've built it in production, not just in demos.</p>
         <div class="ctas">
-          <a class="btn btn-primary" href="#contact">Book a free 30-min demo</a>
+          <a class="btn btn-primary" href="#book">Book a free 30-min demo</a>
           <a class="btn btn-ghost" href="#work">See my work</a>
         </div>
       </div>
@@ -247,7 +275,7 @@
           <p class="result">Result: Streamlined payment tracking with one-click validation and automated client confirmations from submission to posting.</p>
         </article>
 
-</div>
+      </div>
     </div>
   </section>
 
@@ -316,10 +344,77 @@
           <p>30 minutes, free. Bring your biggest spreadsheet headache and I'll show you how ERPNext would handle it.</p>
         </div>
         <div class="actions">
-          <a class="btn btn-light" href="[YOUR BOOKING LINK]">Book a demo</a>
-          <a class="btn btn-outline" href="[YOUR MESSENGER LINK]">Message on Messenger / Viber</a>
+          <a class="btn btn-light" href="#book">Book a demo</a>
+          <div class="msg-row">
+            <!-- Replace YOUR_FACEBOOK_USERNAME with your Facebook username or Page name, e.g. https://m.me/alicia.paraiso -->
+            <a class="btn btn-outline" href="https://m.me/YOUR_FACEBOOK_USERNAME" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.6 9.6 0 0 1-3.2-.6L4 21l1.4-4.1A8 8 0 0 1 3 11.5 8.6 8.6 0 0 1 12 3a8.6 8.6 0 0 1 9 8.5z"/></svg>
+              Messenger
+            </a>
+            <a class="btn btn-outline" href="viber://chat?number=%2B639989602250">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+              Viber
+            </a>
+          </div>
           <p class="details"><a href="mailto:alice21579@gmail.com">alice21579@gmail.com</a> · <a href="tel:+639989602250">+639989602250</a></p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="section">
+    <div class="wrap">
+      <div class="book">
+        <div class="book-intro">
+          <p class="eyebrow">Free 30-min demo</p>
+          <h2>Book your demo</h2>
+          <p>Pick a date and time that suits you. I'll confirm by email or phone within one business day.</p>
+          <ul>
+            <li>Online via Google Meet or Zoom</li>
+            <li>Times are in Philippine time (UTC+8)</li>
+            <li>No commitment, no slides, just your use case</li>
+          </ul>
+        </div>
+
+        <form class="book-form" id="book-form" novalidate>
+          <input type="hidden" name="_subject" value="New demo request from portfolio site">
+          <div class="hp" aria-hidden="true">
+            <label for="f-company-site">Leave this empty</label>
+            <input id="f-company-site" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field full">
+            <label for="f-phone">Phone number</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+63 9XX XXX XXXX" required>
+          </div>
+          <div class="field">
+            <label for="f-date">Preferred date</label>
+            <input id="f-date" name="preferred_date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="f-time">Preferred time</label>
+            <input id="f-time" name="preferred_time" type="time" required>
+            <span class="hint">Philippine time</span>
+          </div>
+          <div class="field full">
+            <label for="f-inquiry">What would you like to see?</label>
+            <textarea id="f-inquiry" name="inquiry" maxlength="300" placeholder="e.g. We bill 200 customers monthly from Excel and want it automated." required></textarea>
+            <span class="hint">One or two sentences is enough.</span>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Request my demo</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
       </div>
     </div>
   </section>
@@ -351,6 +446,70 @@
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
       label();
+    });
+  })();
+
+  /* Demo booking form
+     1. Create a free form at https://formspree.io and paste its endpoint below.
+     2. Until then, submitting opens the visitor's email app with the request filled in. */
+  (function () {
+    var FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+    var TO_EMAIL = 'alice21579@gmail.com';
+
+    var form = document.getElementById('book-form');
+    var status = document.getElementById('form-status');
+    var submit = form.querySelector('button[type="submit"]');
+
+    // No past dates
+    var today = new Date();
+    today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    form.elements.preferred_date.min = today.toISOString().slice(0, 10);
+
+    function setStatus(msg, kind) {
+      status.textContent = msg;
+      status.className = 'form-status ' + (kind || '');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (form.elements._gotcha.value) return; // bot
+
+      var f = form.elements;
+      var name = f.name.value.trim();
+
+      if (FORM_ENDPOINT.indexOf('YOUR_FORM_ID') !== -1) {
+        var body =
+          'Name: ' + name + '\n' +
+          'Email: ' + f.email.value + '\n' +
+          'Phone: ' + f.phone.value + '\n' +
+          'Preferred date: ' + f.preferred_date.value + '\n' +
+          'Preferred time: ' + f.preferred_time.value + ' (PHT)\n\n' +
+          f.inquiry.value;
+        window.location.href = 'mailto:' + TO_EMAIL +
+          '?subject=' + encodeURIComponent('Demo request: ' + name) +
+          '&body=' + encodeURIComponent(body);
+        setStatus('Your email app should open with your request filled in. Just press send.', 'ok');
+        return;
+      }
+
+      submit.disabled = true;
+      submit.textContent = 'Sending…';
+      setStatus('');
+
+      fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error('Request failed');
+          form.reset();
+          setStatus('Thanks, ' + name + '! Your request is in. I\'ll confirm your demo within one business day.', 'ok');
+        })
+        .catch(function () {
+          setStatus('Sorry, that didn\'t go through. Please email ' + TO_EMAIL + ' or message me on Messenger or Viber.', 'err');
+        })
+        .then(function () {
+          submit.disabled = false;
+          submit.textContent = 'Request my demo';
+        });
     });
   })();
 </script>
