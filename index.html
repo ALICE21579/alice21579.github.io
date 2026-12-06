@@ -449,11 +449,10 @@
     });
   })();
 
-  /* Demo booking form
-     1. Paste your Formspree endpoint or Google Apps Script web app URL (ends in /exec) below.
-     2. Until then, submitting opens the visitor's email app with the request filled in. */
+  /* Demo booking form → Google Sheet "Demo Bookings" + confirmation email
+     >>> Paste your Apps Script web app URL (ends in /exec) between the quotes below. <<< */
   (function () {
-    var FORM_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+    var FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwaI8tzgBlf6W4bb6Lt80bEt-asdpvIR5sVoxG5PJo0nzaUoDNaEdxW8SJ2ukkRTmviMQ/exec';
     var TO_EMAIL = 'alice21579@gmail.com';
 
     var form = document.getElementById('book-form');
@@ -478,18 +477,8 @@
       var f = form.elements;
       var name = f.name.value.trim();
 
-      if (FORM_ENDPOINT.indexOf('YOUR_FORM_ID') !== -1) {
-        var body =
-          'Name: ' + name + '\n' +
-          'Email: ' + f.email.value + '\n' +
-          'Phone: ' + f.phone.value + '\n' +
-          'Preferred date: ' + f.preferred_date.value + '\n' +
-          'Preferred time: ' + f.preferred_time.value + ' (PHT)\n\n' +
-          f.inquiry.value;
-        window.location.href = 'mailto:' + TO_EMAIL +
-          '?subject=' + encodeURIComponent('Demo request: ' + name) +
-          '&body=' + encodeURIComponent(body);
-        setStatus('Your email app should open with your request filled in. Just press send.', 'ok');
+      if (FORM_ENDPOINT.indexOf('/exec') === -1) {
+        setStatus('Online booking isn\'t connected yet. Please email ' + TO_EMAIL + ' or message me on Messenger or Viber.', 'err');
         return;
       }
 
@@ -502,7 +491,7 @@
         .then(function (r) {
           if (!r.ok) throw new Error('Request failed');
           form.reset();
-          setStatus('Thanks, ' + name + '! Your request is in. I\'ll confirm your demo within one business day.', 'ok');
+          setStatus('Thanks, ' + name + '! Your request is saved. A confirmation has been sent to your email.', 'ok');
         })
         .catch(function () {
           setStatus('Sorry, that didn\'t go through. Please email ' + TO_EMAIL + ' or message me on Messenger or Viber.', 'err');
